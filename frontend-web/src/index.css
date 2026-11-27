@@ -5,18 +5,22 @@
 /* ─── THEME COLOUR TOKENS ─────────────────────────────────────────────────── */
 :root {
   /* Light mode: dark text on light backgrounds */
-  --text-primary:   #0f172a;   /* almost black */
-  --text-secondary: #475569;
-  --text-muted:     #94a3b8;
-  --bg-page:        #f1f5f9;   /* soft gray-blue page */
-  --bg-card:        #ffffff;   /* white cards */
-  --bg-input:       #ffffff;
-  --bg-nav:         rgba(255,255,255,0.95);
-  --border-color:   #e2e8f0;
+  --text-primary: #070b14;
+  /* almost black */
+  --text-secondary: #131921;
+  --text-muted: #161c23;
+  --bg-page: #f1f5f9;
+  /* soft gray-blue page */
+  --bg-card: #ffffff;
+  /* white cards */
+  --bg-input: #ffffff;
+  --bg-nav: rgba(255, 255, 255, 0.95);
+  --border-color: #000000;
 
   /* Slate token aliases (used by Tailwind via tailwind.config.js) */
-  --slate-50:  #f8fafc;
-  --slate-100: #0f172a;   /* → text primary */
+  --slate-50: #f8fafc;
+  --slate-100: #000000;
+  /* → text primary */
   --slate-200: #1e293b;
   --slate-300: #334155;
   --slate-400: #64748b;
@@ -26,22 +30,24 @@
   --slate-755: #e2e8f0;
   --slate-800: #e2e8f0;
   --slate-850: #f1f5f9;
-  --slate-900: #f1f5f9;   /* → page bg */
-  --slate-950: #ffffff;   /* → card bg */
+  --slate-900: #f1f5f9;
+  /* → page bg */
+  --slate-950: #ffffff;
+  /* → card bg */
 }
 
 .dark {
   /* Dark mode: light text on dark backgrounds */
-  --text-primary:   #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted:     #64748b;
-  --bg-page:        #0a0f1a;
-  --bg-card:        #111827;
-  --bg-input:       #0f172a;
-  --bg-nav:         rgba(10,15,26,0.97);
-  --border-color:   #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #e5e9ee;
+  --text-muted: #acb9cb;
+  --bg-page: #000000;
+  --bg-card: #111827;
+  --bg-input: #0f172a;
+  --bg-nav: rgba(0, 0, 0, 0.97);
+  --border-color: #2c394f;
 
-  --slate-50:  #09090b;
+  --slate-50: #09090b;
   --slate-100: #f8fafc;
   --slate-200: #e2e8f0;
   --slate-300: #cbd5e1;
@@ -57,7 +63,8 @@
 }
 
 /* ─── BASE BODY & ROOT ────────────────────────────────────────────────────── */
-html, body {
+html,
+body {
   background-color: var(--bg-page) !important;
   color: var(--text-primary) !important;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -73,6 +80,7 @@ html, body {
 .dark .bg-white {
   background-color: var(--bg-card) !important;
 }
+
 .dark .bg-white\/80,
 .dark .bg-white\/85,
 .dark .bg-white\/95 {
@@ -84,72 +92,144 @@ html, body {
 /* (Not needed since tailwind.config.js maps them to var(--slate-xxx)) */
 
 /* ─── FORM INPUT STYLING ──────────────────────────────────────────────────── */
-input, select, textarea {
+input,
+select,
+textarea {
   background-color: var(--bg-input) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-color) !important;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-input::placeholder, textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: var(--text-muted) !important;
 }
 
 /* ─── GLASSMORPHISM ───────────────────────────────────────────────────────── */
 .glass {
-  background: rgba(255,255,255,0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0,0,0,0.07);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
 }
 
 .dark .glass {
   background: rgba(15, 23, 42, 0.55) !important;
-  border: 1px solid rgba(255,255,255,0.07) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* ─── LIGHT MODE GLASS ────────────────────────────────────────────────────── */
 :root:not(.dark) .glass {
-  background: rgba(255,255,255,0.82) !important;
-  border: 1px solid rgba(0,0,0,0.07) !important;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.04) !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04) !important;
 }
 
 /* ─── TEXT COLOUR OVERRIDES (via CSS vars, so they switch with theme) ─────── */
-.text-slate-100 { color: var(--slate-100) !important; }
-.text-slate-200 { color: var(--slate-200) !important; }
-.text-slate-300 { color: var(--slate-300) !important; }
-.text-slate-400 { color: var(--slate-400) !important; }
-.text-slate-500 { color: var(--slate-500) !important; }
-.text-slate-600 { color: var(--slate-600) !important; }
-.text-slate-700 { color: var(--slate-700) !important; }
-.text-slate-800 { color: var(--slate-800) !important; }
-.text-slate-900 { color: var(--slate-900) !important; }
+.text-slate-100 {
+  color: var(--slate-100) !important;
+}
+
+.text-slate-200 {
+  color: var(--slate-200) !important;
+}
+
+.text-slate-300 {
+  color: var(--slate-300) !important;
+}
+
+.text-slate-400 {
+  color: var(--slate-400) !important;
+}
+
+.text-slate-500 {
+  color: var(--slate-500) !important;
+}
+
+.text-slate-600 {
+  color: var(--slate-600) !important;
+}
+
+.text-slate-700 {
+  color: var(--slate-700) !important;
+}
+
+.text-slate-800 {
+  color: var(--slate-800) !important;
+}
+
+.text-slate-900 {
+  color: var(--slate-900) !important;
+}
 
 /* ─── LIGHT MODE COLOUR CORRECTIONS ──────────────────────────────────────── */
 /* Make accents visible on white backgrounds */
-:root:not(.dark) .text-emerald-400  { color: #059669 !important; }
-:root:not(.dark) .text-emerald-600  { color: #059669 !important; }
-:root:not(.dark) .text-amber-400    { color: #d97706 !important; }
-:root:not(.dark) .text-amber-600    { color: #d97706 !important; }
-:root:not(.dark) .text-cyan-300     { color: #0891b2 !important; }
-:root:not(.dark) .text-rose-400     { color: #e11d48 !important; }
-:root:not(.dark) .text-blue-400     { color: #2563eb !important; }
-:root:not(.dark) .text-purple-400   { color: #7c3aed !important; }
+:root:not(.dark) .text-emerald-400 {
+  color: #059669 !important;
+}
+
+:root:not(.dark) .text-emerald-600 {
+  color: #059669 !important;
+}
+
+:root:not(.dark) .text-amber-400 {
+  color: #d97706 !important;
+}
+
+:root:not(.dark) .text-amber-600 {
+  color: #d97706 !important;
+}
+
+:root:not(.dark) .text-cyan-300 {
+  color: #0891b2 !important;
+}
+
+:root:not(.dark) .text-rose-400 {
+  color: #e11d48 !important;
+}
+
+:root:not(.dark) .text-blue-400 {
+  color: #2563eb !important;
+}
+
+:root:not(.dark) .text-purple-400 {
+  color: #7c3aed !important;
+}
 
 /* ─── SCROLLBARS ──────────────────────────────────────────────────────────── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
-.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
-.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
 
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
+
 .scrollbar-none {
   -ms-overflow-style: none;
   scrollbar-width: none;
