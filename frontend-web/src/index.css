@@ -15,7 +15,7 @@
   /* white cards */
   --bg-input: #ffffff;
   --bg-nav: rgba(255, 255, 255, 0.95);
-  --border-color: #000000;
+  --border-color: #e0e0e0;
 
   /* Slate token aliases (used by Tailwind via tailwind.config.js) */
   --slate-50: #f8fafc;
@@ -26,7 +26,7 @@
   --slate-400: #64748b;
   --slate-500: #94a3b8;
   --slate-600: #cbd5e1;
-  --slate-700: #e2e8f0;
+  --slate-700: #000000;
   --slate-755: #e2e8f0;
   --slate-800: #e2e8f0;
   --slate-850: #f1f5f9;
